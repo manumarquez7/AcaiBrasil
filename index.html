@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta name="color-scheme" content="light only">
+    <meta name="theme-color" content="#fff3f9">
+    <title>Açaí Club - Pedí por WhatsApp</title>
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- TIPOGRAFÍA PRO: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#7f448b",
+                        "surface": "#fff3f9",
+                        "on-surface": "#2d162a",
+                        "on-surface-variant": "#764f6f",
+                        "whatsapp": "#25D366"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    boxShadow: {
+                        'premium': '0 8px 24px rgba(0,0,0,0.06)',
+                        'wpp': '0 6px 20px rgba(37, 211, 102, 0.3)',
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        :root {
+            color-scheme: light;
+        }
+
+        /* EFECTO SCROLL SUAVE */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* MICRO-ANIMACIÓN: Botón WhatsApp Imposible no tocar */
+        @keyframes pulse-wpp {
+            0% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.5);
+            }
+
+            70% {
+                box-shadow: 0 0 0 12px rgba(37, 211, 102, 0);
+            }
+
+            100% {
+                box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+            }
+        }
+
+        .btn-pulse {
+            animation: pulse-wpp 2s infinite;
+        }
+
+        /* ESTILOS BASE Y ESPACIADO PRO */
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        section {
+            padding: 32px 20px;
+        }
+
+        .container-pro {
+            max-width: 480px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+
+<body class="bg-surface text-on-surface font-body overflow-x-hidden pb-20">
+
+    <!-- SIMPLIFIED HEADER -->
+    <header
+        class="fixed top-0 w-full z-40 bg-white/95 backdrop-blur-xl flex justify-center items-center px-5 h-16 shadow-[0_4px_20px_rgba(0,0,0,0.03)]">
+        <img src="acai_logo.jpg" alt="Açaí Club Logo" class="max-h-[44px] w-auto object-contain" />
+    </header>
+
+    <main class="pt-16">
+        <!-- HERO SECTION MÁS IMPACTANTE -->
+        <section class="relative min-h-[85vh] flex items-center overflow-hidden !p-0">
+            <div class="absolute inset-0 z-0">
+                <img alt="Açaí bowl with fresh berries" class="w-full h-full object-cover" src="acai_producto_1.jpg" />
+                <!-- Overlay oscurecido para máximo contraste -->
+                <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-surface"></div>
+            </div>
+
+            <div class="relative z-10 container-pro w-full text-center mt-auto sm:mt-0 px-5 py-12">
+                <!-- TRUST ELEMENT -->
+                <div
+                    class="inline-flex items-center gap-1.5 bg-white/20 backdrop-blur-md px-4 py-2 rounded-full mb-6 border border-white/20">
+                    <span class="text-xs font-bold text-white tracking-wide">📍 Nueva Córdoba • Pedidos diarios</span>
+                </div>
+
+                <h2 class="text-5xl font-extrabold text-white leading-[1.1] mb-3 tracking-tight">
+                    Pedí tu Açaí en segundos
+                </h2>
+                <p class="text-lg text-white/90 mb-8 font-medium leading-relaxed">
+                    Elegí tu favorito y pedí fácil por WhatsApp.
+                </p>
+
+                <div class="flex flex-col gap-3">
+                    <a href="https://wa.me/5492964510033?text=Hola%20quiero%20pedir%20un%20a%C3%A7a%C3%AD"
+                        target="_blank"
+                        class="w-full py-4 bg-whatsapp text-white font-bold text-[16px] rounded-xl shadow-wpp btn-pulse hover:scale-[1.02] transition-transform active:scale-95 flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">chat</span>
+                        PEDIR POR WHATSAPP
+                    </a>
+
+                    <!-- URGENCY MICROCOPY -->
+                    <p class="text-xs font-bold text-white/90 flex items-center justify-center gap-1 mb-1 mt-1">
+                        <span class="material-symbols-outlined text-[16px] text-whatsapp">bolt</span>
+                        Respondemos al toque
+                    </p>
+
+                    <a href="#productos"
+                        class="w-full py-4 bg-white/10 text-white backdrop-blur-sm font-bold text-[16px] rounded-xl border border-white/20 hover:bg-white/20 transition-colors active:scale-95 flex items-center justify-center">
+                        Mirar la carta
+                    </a>
+                </div>
+
+                <!-- CONVERSION COPY & OWNER BENEFIT -->
+                <div class="mt-8 flex flex-col items-center gap-3">
+                    <div class="inline-flex flex-wrap justify-center gap-2">
+                        <span
+                            class="text-[11px] uppercase tracking-wider font-bold text-white bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-md">
+                            🚀 Canal directo
+                        </span>
+                        <span
+                            class="text-[11px] uppercase tracking-wider font-bold text-white bg-white/20 px-3 py-1.5 rounded-full backdrop-blur-md">
+                            💰 Sin comisiones
+                        </span>
+                    </div>
+
+                    <!-- MINI WHATSAPP PREVIEW -->
+                    <div
+                        class="bg-white/90 backdrop-blur-md p-3 rounded-2xl shadow-premium flex gap-3 items-end w-full max-w-[320px] mt-2 relative transform rotate-1">
+                        <div
+                            class="absolute -top-3 -right-2 bg-whatsapp text-white text-[9px] font-black uppercase px-2 py-1 rounded-full shadow-sm">
+                            Así te llega</div>
+                        <div class="bg-surface p-1.5 rounded-full shrink-0 mb-1">
+                            <span class="material-symbols-outlined text-primary text-sm">person</span>
+                        </div>
+                        <div
+                            class="bg-[#dcf8c6] text-[#111b21] text-[13px] font-medium p-3 rounded-2xl rounded-bl-sm relative shadow-sm w-full text-left">
+                            ¡Hola! 👋 Quiero pedir un açaí Patagónico.
+                            <div class="text-right mt-1">
+                                <span class="text-[9px] text-[#667781]">12:45</span>
+                                <span
+                                    class="material-symbols-outlined text-[12px] inline-block translate-y-[2px] text-[#53bdeb]">done_all</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SIMPLE PROMO ELEMENT -->
+        <section>
+            <div
+                class="container-pro bg-gradient-to-r from-primary to-[#a85db5] text-white p-5 rounded-2xl shadow-premium relative overflow-hidden flex items-center justify-between">
+                <div class="relative z-10">
+                    <span
+                        class="bg-white/20 text-white text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-full mb-2 inline-flex items-center gap-1">
+                        🔥 Destacado
+                    </span>
+                    <h4 class="text-xl font-bold mb-1">Promo del día (Ejemplo)</h4>
+                    <p class="text-white/90 text-xs font-medium">Mostrá tus combos u ofertas especiales.</p>
+                </div>
+                <a href="https://wa.me/5492964510033?text=Hola%20quiero%20aprovechar%20la%20promo" target="_blank"
+                    class="relative z-10 bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center shadow-md active:scale-95 transition-transform shrink-0">
+                    <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="bg-white">
+            <div class="container-pro">
+                <h3 class="text-2xl font-bold text-primary mb-8 text-center">¿Cómo pedir?</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4 bg-surface/50 p-4 rounded-2xl border border-primary/5">
+                        <div
+                            class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center text-lg font-bold shrink-0">
+                            1</div>
+                        <p class="text-[15px] font-semibold text-on-surface">Elegís tu açaí favorito</p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-surface/50 p-4 rounded-2xl border border-primary/5">
+                        <div
+                            class="w-10 h-10 bg-whatsapp text-white rounded-xl flex items-center justify-center text-lg font-bold shrink-0">
+                            2</div>
+                        <p class="text-[15px] font-semibold text-on-surface">Tocás el botón de WhatsApp</p>
+                    </div>
+                    <div class="flex items-center gap-4 bg-surface/50 p-4 rounded-2xl border border-primary/5">
+                        <div
+                            class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center text-lg font-bold shrink-0">
+                            3</div>
+                        <p class="text-[15px] font-semibold text-on-surface">¡Te lo preparamos al toque!</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURED PRODUCTS -->
+        <section id="productos" class="scroll-mt-16">
+            <div class="container-pro">
+                <div class="flex flex-col gap-2 mb-8 items-center text-center">
+                    <h3 class="text-2xl font-bold text-primary tracking-tight">Nuestros Favoritos</h3>
+                    <div class="h-1 w-12 bg-primary/30 rounded-full"></div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-5">
+                    <!-- Product 1 -->
+                    <div class="bg-white p-4 rounded-2xl shadow-premium overflow-hidden">
+                        <div class="aspect-[4/3] rounded-xl overflow-hidden mb-4">
+                            <img alt="Patagonico Bowl" class="w-full h-full object-cover" src="acai_producto_1.jpg" />
+                        </div>
+                        <div class="px-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="text-xl font-bold text-on-surface">Patagónico</h4>
+                                <span class="text-primary font-black text-lg">$8.500</span>
+                            </div>
+                            <p class="text-on-surface-variant font-medium leading-relaxed mb-3 text-[13px]">Açaí + crema
+                                frambuesa + chocolate + frutilla</p>
+                            <div
+                                class="text-[11px] font-bold text-whatsapp flex items-center gap-1 bg-whatsapp/10 w-fit px-2.5 py-1 rounded-md">
+                                <span class="material-symbols-outlined text-[14px]">bolt</span>
+                                Listo en 2 minutos
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produto 2 -->
+                    <div class="bg-white p-4 rounded-2xl shadow-premium overflow-hidden">
+                        <div class="aspect-[4/3] rounded-xl overflow-hidden mb-4">
+                            <img alt="Docura de Coco" class="w-full h-full object-cover" src="acai_producto_2.jpg" />
+                        </div>
+                        <div class="px-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="text-xl font-bold text-on-surface">Doçura de Coco</h4>
+                                <span class="text-primary font-black text-lg">$8.200</span>
+                            </div>
+                            <p class="text-on-surface-variant font-medium leading-relaxed mb-3 text-[13px]">Açaí + crema
+                                de coco + banana + miel + coco</p>
+                            <div
+                                class="text-[11px] font-bold text-whatsapp flex items-center gap-1 bg-whatsapp/10 w-fit px-2.5 py-1 rounded-md">
+                                <span class="material-symbols-outlined text-[14px]">bolt</span>
+                                Pedido listo rápido
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Produto 3 -->
+                    <div class="bg-white p-4 rounded-2xl shadow-premium overflow-hidden">
+                        <div class="aspect-[4/3] rounded-xl overflow-hidden mb-4">
+                            <img alt="Energia Tropical" class="w-full h-full object-cover" src="acai_producto_3.jpg" />
+                        </div>
+                        <div class="px-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <h4 class="text-xl font-bold text-on-surface">Energía Tropical</h4>
+                                <span class="text-primary font-black text-lg">$7.900</span>
+                            </div>
+                            <p class="text-on-surface-variant font-medium leading-relaxed mb-3 text-[13px]">Açaí + leche
+                                en polvo + leche condensada + frutas + granola</p>
+                            <div
+                                class="text-[11px] font-bold text-whatsapp flex items-center gap-1 bg-whatsapp/10 w-fit px-2.5 py-1 rounded-md">
+                                <span class="material-symbols-outlined text-[14px]">bolt</span>
+                                Listo en 2 minutos
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-10 flex flex-col items-center gap-5">
+                    <a href="https://wa.me/5492964510033?text=Hola%20quiero%20pedir%20un%20a%C3%A7a%C3%AD"
+                        target="_blank"
+                        class="w-full py-4 bg-whatsapp text-white font-bold text-[16px] rounded-xl shadow-wpp btn-pulse active:scale-95 transition-transform flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined">chat</span>
+                        PEDIR ESTOS FAVORITOS
+                    </a>
+
+                    <!-- SOCIAL PROOF LIGHT -->
+                    <div
+                        class="flex items-center gap-2 text-[13px] font-semibold text-on-surface-variant bg-surface-container-low px-4 py-2 rounded-full">
+                        <span class="text-lg">⭐</span> Elegido en Nueva Córdoba
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DELIVERY APPS -->
+        <section>
+            <div class="container-pro text-center border-t border-primary/10 pt-8">
+                <p class="text-on-surface-variant font-bold text-[11px] uppercase tracking-widest mb-5">También podés
+                    pedir por</p>
+                <div class="flex justify-center gap-6 opacity-90">
+                    <div class="flex flex-col items-center gap-1">
+                        <div
+                            class="w-12 h-12 bg-[#FF004D]/10 text-[#FF004D] rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-2xl">delivery_dining</span>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wide text-[#FF004D]">PedidosYa</span>
+                    </div>
+                    <div class="flex flex-col items-center gap-1">
+                        <div
+                            class="w-12 h-12 bg-[#FF4500]/10 text-[#FF4500] rounded-xl flex items-center justify-center">
+                            <span class="material-symbols-outlined text-2xl">electric_moped</span>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase tracking-wide text-[#FF4500]">Rappi</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MINI ORDER PROMPT & FINAL CTA -->
+        <section>
+            <div class="container-pro">
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-primary mb-1">¿Qué te pedís hoy?</h3>
+                    <p class="text-on-surface-variant font-medium text-[15px]">Escribinos y te lo preparamos al toque.
+                    </p>
+                </div>
+
+                <div class="bg-primary text-white rounded-2xl p-6 text-center relative overflow-hidden shadow-premium">
+                    <div class="relative z-10">
+                        <a href="https://wa.me/5492964510033?text=Hola%20quiero%20pedir%20un%20a%C3%A7a%C3%AD"
+                            target="_blank"
+                            class="w-full py-4 bg-whatsapp text-white font-bold text-[16px] rounded-xl shadow-wpp active:scale-95 transition-transform flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-[20px]">chat</span>
+                            ABRIR WHATSAPP
+                        </a>
+                    </div>
+                    <!-- Decoración de fondo -->
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="w-full py-10 bg-white flex flex-col items-center gap-4 px-5 border-t border-primary/10">
+        <div class="container-pro text-center w-full">
+            <div class="text-lg font-black text-primary tracking-tighter uppercase italic mb-4">Açai Club</div>
+            <p class="font-bold text-on-surface text-[14px] mb-1">Balcarce 525, Nueva Córdoba</p>
+            <p class="text-[12px] text-on-surface-variant font-medium mb-6">Todos los días desde las 13:00hs</p>
+            <div class="text-[11px] opacity-50 font-medium pt-4 border-t border-primary/5">© 2024 Açaí Club. Pedís
+                directo, sin vueltas.</div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON (CRITICAL) -->
+    <a href="https://wa.me/5492964510033?text=Hola%20quiero%20pedir%20un%20a%C3%A7a%C3%AD" target="_blank"
+        class="fixed bottom-5 right-5 z-50 bg-whatsapp text-white pl-3.5 pr-4 py-3 rounded-full shadow-wpp btn-pulse flex items-center gap-1.5 active:scale-95 transition-transform border-[2px] border-white">
+        <span class="material-symbols-outlined text-[24px]">chat</span>
+        <span class="font-bold text-[15px] tracking-wide">Pedir</span>
+    </a>
+
+</body>
+
+</html>
